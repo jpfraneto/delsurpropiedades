@@ -3,8 +3,7 @@
 //   GET  /api/config   where "Me interesa" goes (demo: El Taller's WhatsApp, see wrangler.jsonc)
 //   GET  /api/estado   how the reading of their site is going (per category: when, how many, errors)
 //   POST /api/busca    { texto, operacion } → the listings that fit what the person wrote, each with why (OpenRouter)
-// Everything else is public/ (and /3257 → index.html, which opens that listing). Ties to El Taller: taller.json.
-// /nueva/ is a second version of the page (a corredora first: comprar, arrendar, vender), on the same data.
+// Everything else is public/ (and /3257, /comprar/casas… → index.html, which opens them). Ties to El Taller: taller.json.
 import { snapshot, estado, tick } from './delsur.js';
 
 export default {
@@ -15,8 +14,9 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     try {
-      // The second version of the page (public/nueva/): /nueva/3257 and /nueva/noviembre are that page, which opens them.
-      if (url.pathname.startsWith('/nueva/')) return env.ASSETS.fetch(new Request(new URL('/nueva/', url), req));
+      // There were versions at /nueva/ and /v3/ (2026-11-17); links already sent still land: /v3/3257 → /3257.
+      const viejo = url.pathname.match(/^\/(nueva|v3)(\/.*)?$/);
+      if (viejo) return Response.redirect(new URL((viejo[2] || '/') + url.search, url), 301);
       if (url.pathname === '/data/propiedades.json') {
         return new Response(JSON.stringify(await snapshot(env, url)), {
           headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });

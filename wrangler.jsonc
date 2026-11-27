@@ -6,7 +6,7 @@
   // jpfraneto.com is on Cloudflare: the Worker answers on this subdomain directly.
   "routes": [{ "pattern": "delsurpropiedades.jpfraneto.com", "custom_domain": true }],
   // /3257 (the code in every post) is the page itself: the browser opens that listing.
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/data/propiedades.json", "/nueva/*"], "not_found_handling": "single-page-application" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/data/propiedades.json", "/nueva", "/nueva/*", "/v3", "/v3/*"], "not_found_handling": "single-page-application" },
   // The last good read of their site (src/delsur.js): 'snapshot', 'estado', 'cursor'.
   "kv_namespaces": [{ "binding": "DELSUR", "id": "b5ee1b73d46d4e2d93ddd92e0c6f0563" }],
   // One category of their site every 10 minutes: the 13 categories go round about every 2 hours.

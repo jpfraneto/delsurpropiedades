@@ -4,7 +4,7 @@ Prototype by [El Taller con JP](https://jpfraneto.com) for Del Sur Propiedades, 
 Their listings in photos and on the map of the lake, filters you tap instead of dropdowns, every code in their posts as a
 link (`/3257`), and "cuéntanos qué buscas", where an AI picks from their real listings.
 
-- Live: https://delsurpropiedades.jpfraneto.com (first version) · https://delsurpropiedades.jpfraneto.com/nueva/ (second)
+- Live: https://delsurpropiedades.jpfraneto.com (their own site's structure, for the phone; `/3257` opens a listing)
 - A Cloudflare Worker with static assets (`public/`), KV for the last good read of their site, and a cron every 10 minutes
   that re-reads one category (`src/delsur.js`).
 - The listings, photos and texts are the ones Del Sur publishes on [delsurpropiedades.cl](https://www.delsurpropiedades.cl).
